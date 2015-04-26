@@ -16,19 +16,16 @@ $ chown www-data:www-data /var/www/webdav
 $ mkdir -p /var/www/data
 $ chgrp www-data /var/www/data
 ```
-
 2. Делаем ключи  
 `
 $ make-ssl-cert /usr/share/ssl-cert/ssleay.cnf /etc/ssl/private/webdav.srt
 `
-
 3. Пароли  
 ```
 $ htpasswd -c /var/www/data/webdav.psfile user
 $ chmod u=rw g=r /var/www/data/webdav.psfile
 $ chown root:www-data /var/www/data/webdav.psfile
-``` 
-
+```
 4. Подключаем модули  
 `
 $ a2enmod ssl dav dav_fs auth_basic
