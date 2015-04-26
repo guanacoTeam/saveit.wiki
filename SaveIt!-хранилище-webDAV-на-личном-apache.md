@@ -1,6 +1,6 @@
 Тут будет текст о том, как надо плясать с бубном для того, чтобы тестировать работу SaveIt! на своём "ручном" сервере. Это скорее рецепт, чем учебник, и при возникновении вопросов стоит обращаться к соответствующей документации. Большинство команд предполагают выполнение из-под root'а. И помните: только ситхи всё возводят в абсолют.
 
-#Нам понадобятся
+##Нам понадобятся
 0. systemd. Ближе к концу понадобиться перезагрузить apache и будет рассказано, как это сделать. Стоит помнить, что в sysvinit это может делаться по другому.
 1. Apache2. Рекомендуется последний доступный в системе (в Debian 8 Jessie это 2.4.10, хотя всё ниже сказанное должно(в значении может) работать и с версиями от 2.2.22).
 2. make-ssl-cert. В Debian она находится в пакете ssl-cert.
@@ -8,30 +8,30 @@
 4. webDAV клиент. Понадобиться в самом конце для проверки работоспособности webDAV. Рекомендуется cadaver. Другие предложения можно посмотреть здесь: https://help.yandex.ru/disk/webdav.xml
 5. SaveIt! из ветки concept. Отсюда понадобится только замена spaceHost на 'localhost', что можно, в личном порядке, сделать по-другому.
 
-#Подготвка
-1. Создаём места под хранилище
+##Подготвка
+#Создаём места под хранилище
 ```  
 $ mkdir -p /var/www/webdav
 $ chown www-data:www-data /var/www/webdav
 $ mkdir -p /var/www/data
 $ chgrp www-data /var/www/data
 ```
-2. Делаем ключи  
+#Делаем ключи  
 `
 $ make-ssl-cert /usr/share/ssl-cert/ssleay.cnf /etc/ssl/private/webdav.srt
 `
-3. Пароли  
+#Пароли  
 ```
 $ htpasswd -c /var/www/data/webdav.psfile user
 $ chmod u=rw g=r /var/www/data/webdav.psfile
 $ chown root:www-data /var/www/data/webdav.psfile
 ```
-4. Подключаем модули  
+#Подключаем модули  
 `
 $ a2enmod ssl dav dav_fs auth_basic
 `
 
-#Сайт
+##Сайт
 Есть два подхода
 * для любителей магии и непонятных строк кода. Надо сделать файл /etc/apache2/sites-available/webdav.conf следующего содержания:  
 
@@ -93,7 +93,7 @@ $ a2ensite webdav.conf
 $ systemctl apache2 restart
 `
 
-#Тестируем.
+##Тестируем.
 Запускаем cadaver.  
 `
 $ cadaver https://localhost
